@@ -3,9 +3,6 @@ plugins {
     //alias(libs.plugins.kotlinMultiplatform)
     //alias(libs.plugins.androidKotlinMultiplatformLibrary)
     //alias(libs.plugins.androidLint)
-    alias(libs.plugins.composeCompiler)
-    alias(libs.plugins.composeMultiplatform)
-    alias(libs.plugins.kotlinSerialization)
     id("publishing-convention")
 }
 
@@ -64,6 +61,14 @@ kotlin {
         //}
     }
 
+    tvosArm64()
+    tvosSimulatorArm64()
+
+    js(IR) {
+        browser()
+        nodejs()
+    }
+
     // Source set declarations.
     // Declaring a target automatically creates a source set with the same name. By default, the
     // Kotlin Gradle Plugin creates additional source sets that depend on each other, since it is
@@ -73,17 +78,12 @@ kotlin {
         commonMain {
             dependencies {
                 implementation(libs.kotlin.stdlib)
-                implementation(libs.kotlinx.collections.immutable)
-                implementation(libs.jb.compose.ui)
-                implementation(libs.jb.compose.resources)
-                implementation(libs.kotlinx.serialization.json)
             }
         }
 
         commonTest {
             dependencies {
                 implementation(libs.kotlin.test)
-                implementation(libs.truth)
             }
         }
 
@@ -99,14 +99,6 @@ kotlin {
         getByName("androidDeviceTest") {
             dependencies {
                 implementation(libs.androidx.runner)
-                implementation(libs.androidx.core)
-                implementation(libs.androidx.testExt.junit)
-                implementation(libs.compose.ui.test.manifest)
-                implementation(libs.kotlinx.serialization.json)
-                implementation(libs.jb.compose.foundation)
-                implementation(libs.jb.compose.ui)
-                implementation(libs.jb.compose.ui.test)
-                implementation(libs.jb.compose.ui.test.junit4)
             }
         }
 
